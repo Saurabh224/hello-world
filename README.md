@@ -1,28 +1,43 @@
 # hello-world
 
-## Karpathy ML Twitter Agent
+## CIFAR Hugging Face Inference Agent
 
-This repo includes a small Python agent that downloads Andrej Karpathy's Twitter posts (via RSS mirror) and shows only machine-learning-related posts.
+This repo includes a Python agent that:
 
-### Run
+- loads an already-downloaded CIFAR dataset from disk,
+- downloads/loads an image-classification model from Hugging Face,
+- runs predictions on demand (`--index`, `--range`, `--random`, or `--all`).
 
-```bash
-python3 karpathy_ml_agent.py --limit 5
-```
-
-### Options
-
-- `--url`: custom RSS feed URL (default: `https://nitter.net/karpathy/rss`)
-- `--limit`: number of filtered posts to print
-- `--keyword`: add extra ML keywords (use multiple times)
-
-Example:
+## Install
 
 ```bash
-python3 karpathy_ml_agent.py --limit 3 --keyword vision --keyword robotics
+pip install torch transformers datasets pillow
 ```
 
-### Test
+## Run
+
+```bash
+python3 cifar_hf_agent.py \
+  --dataset-path ./data/cifar10 \
+  --model-id your-org/cifar10-model \
+  --split test \
+  --index 42 \
+  --top-k 3
+```
+
+### Select samples on demand
+
+- Single sample: `--index 42`
+- Slice: `--range 10:20`
+- Random samples: `--random 5`
+- Entire split: `--all`
+
+### Output formats
+
+- Human-readable (default)
+- JSON with `--json`
+
+## Test
 
 ```bash
 python3 -m unittest discover -s tests -p 'test_*.py'
